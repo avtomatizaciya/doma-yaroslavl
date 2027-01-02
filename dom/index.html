@@ -239,7 +239,7 @@ function sheet(id) {
   const h = H.get(id); if (!h) return house(id); const src = t => `<p class="mut">Источник: ${t}</p>`, solo = new Set(h.t.map(t => t[1])).size < 2, tb = (hd, r) => `<table><thead><tr>${hd.map(x => `<th>${x}</th>`).join('')}</tr></thead><tbody>${r.map(x => `<tr>${x.map((y, i) => `<td data-t="${hd[i]}">${y}</td>`).join('')}</tr>`).join('')}</tbody></table>`, L = like(h);
   /* отчётов нет совсем и это уже сказано в «Что проверить» - раздел денег не повторяем */
   const noMoney = !h.t.length && !(h.тд || []).length && h.тр.some(t => t[0] === 'нет_отчёта'), checks = [...(h.пр || [])].sort((a, b) => a[0] < b[0] ? 1 : -1);
-  return `<div class="pg sheet"><p class="np"><button class="pri" data-print>Напечатать</button>${meet(h, 'Уведомление, бланки и протокол', 'b')}<a class="b" href="${esc(helpMeetUrl(h))}" target="_blank" rel="noopener">Проверим и оформим за вас, платно ↗</a><a class="b" href="#/dom/${h.ф}">Назад к дому</a></p><h1>${esc(h.а)}: справка к собранию</h1><p>${passport(h)}.${h.п ? ` Площадь квартир и нежилых помещений около ${nf(h.п)} м²: от неё считают голоса, точную цифру сверьте в ГИС ЖКХ.` : ''} Управляет ${whoNow(h)}. Собрано ${UK.собрано}.</p>
+  return `<div class="pg sheet"><p class="np"><button class="pri" data-print>Напечатать</button>${meet(h, 'Уведомление, бланки и протокол', 'b')}<a class="b" href="${esc(helpMeetUrl(h))}" target="_blank" rel="noopener">Проверим за вас, платно ↗</a><a class="b" href="#/dom/${h.ф}">Назад к дому</a></p><h1>${esc(h.а)}: справка к собранию</h1><p>${passport(h)}.${h.п ? ` Площадь квартир и нежилых помещений около ${nf(h.п)} м²: от неё считают голоса, точную цифру сверьте в ГИС ЖКХ.` : ''} Управляет ${whoNow(h)}. Собрано ${UK.собрано}.</p>
   <h2>Что проверить</h2>${reasons(h).length ? `<ol>${reasons(h).map(r => `<li><b>${esc(r.t.replace(/\.$/, ''))}.</b> ${esc(r.d)}</li>`).join('')}</ol>` : '<p>По открытым данным поводов нет.</p>'}
   ${fundLine(h,location.protocol==='file:'?'../дашборд_ук/дашборд.html#page=fund':'../#page=fund')}
   ${noMoney ? '' : `<p>${houseResult(h)}</p>
@@ -409,7 +409,7 @@ function meetingUrl(h, ask) {
   return `${UK.ставки.сервисы.собрание}#${p}`;
 }
 /* платная помощь: черновик сообщения владельцу с адресом дома */
-const helpMeetUrl = h => `${UK.ставки.сервисы.помощь}?text=${encodeURIComponent('Нужна помощь с собранием: ' + h.а)}`;
+const helpMeetUrl = h => `${UK.ставки.сервисы.помощь}?text=${encodeURIComponent('Нужна проверка собрания: ' + h.а)}`;
 
 const ЛИШ = new Set('г город ярославль ул улица д дом пр-кт проспект просп пр пр-д проезд пер переулок ш шоссе наб набережная б-р бульвар пл площадь корп корпус к кор стр строение'.split(' '));
 const partsU = t => low(t).replace(/(\d)\s*(?:корпус|корп|к)\.?\s*(\d)/g, '$1 $2').split(/[^0-9a-zа-я/-]+/).filter(x => x && !ЛИШ.has(x));
